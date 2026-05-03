@@ -1,0 +1,27 @@
+const N = 4
+range R = 0..N-1
+range Bool = 0..1
+COCHE = COCHE[0],
+COCHE[estado:Bool] = (
+    when (estado == 0) itxaroten -> prestatu -> COCHE[1]
+  | when (estado == 1) pasatu -> COCHE[0]
+  | when (estado == 1) atzera -> COCHE[0]
+  | [estado] -> COCHE[estado]
+).
+KONTROLAGAILUA = KONTROL[0][0][0][0],
+KONTROL[a:Bool][b:Bool][c:Bool][d:Bool] = (
+    when (a == 0) coche[0].itxaroten -> KONTROL[1][b][c][d]
+  | when (a == 1 && b == 0) coche[0].pasatu -> KONTROL[0][b][c][d]
+  | when (a == 1) coche[0].atzera -> KONTROL[0][b][c][d]
+  | when (b == 0) coche[1].itxaroten -> KONTROL[a][1][c][d]
+  | when (b == 1 && c == 0) coche[1].pasatu -> KONTROL[a][0][c][d]
+  | when (b == 1) coche[1].atzera -> KONTROL[a][0][c][d]
+  | when (c == 0) coche[2].itxaroten -> KONTROL[a][b][1][d]
+  | when (c == 1 && d == 0) coche[2].pasatu -> KONTROL[a][b][0][d]
+  | when (c == 1) coche[2].atzera -> KONTROL[a][b][0][d]
+  | when (d == 0) coche[3].itxaroten -> KONTROL[a][b][c][1]
+  | when (d == 1 && a == 0) coche[3].pasatu -> KONTROL[a][b][c][0]
+  | when (d == 1) coche[3].atzera -> KONTROL[a][b][c][0]
+  | [a][b][c][d] -> KONTROL[a][b][c][d]
+).
+||IBILBIDEA = (forall [i:R] coche[i]:COCHE || KONTROLAGAILUA).
